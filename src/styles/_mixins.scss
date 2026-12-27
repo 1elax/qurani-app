@@ -1,0 +1,63 @@
+/* Only what is shared. Each page carries its own look in its own file; a
+   mixin here exists because three pages want the same four lines, not to
+   make the pages alike. */
+@use "sass:list";
+@use "vars" as *;
+
+/* Every change is by colour, never by grow or shrink, and every one is slow
+   enough to be felt rather than watched: 320 ms in, the same way out, no
+   bounce. Motion is listed last on purpose, so the key that overrides it
+   below wins wherever it is included. */
+@mixin quiet-transition($a: background-color, $b: null, $c: null, $d: null) {
+  $list: ($a 320ms var(--ease));
+  @if $b { $list: list.append($list, $b 320ms var(--ease), comma); }
+  @if $c { $list: list.append($list, $c 320ms var(--ease), comma); }
+  @if $d { $list: list.append($list, $d 320ms var(--ease), comma); }
+  transition:
+    list.append($list, opacity 320ms var(--ease), comma),
+    transform 0s linear;
+}
+
+/* No gradients, blurs, shadows or strokes anywhere. Surfaces are told apart
+   by colour alone. These names stay so a page can keep calling them, but
+   they draw nothing. */
+@mixin edge($tone: var(--foreground)) {}
+@mixin bevel-light($strength: 20%) {}
+@mixin lift($depth: 1) {}
+@mixin sink($depth: 22%) {}
+
+/* Focus is a change of surface, not a drawn ring. */
+@mixin focus-ring {
+  outline: none;
+  background-color: color-mix(in srgb, var(--primary) 16%, transparent);
+}
+
+@mixin page-width($width: var(--measure)) {
+  width: 100%;
+  max-width: $width;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+@mixin sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* No stroke of any kind is drawn by the site — this is the switch that
+   keeps it that way. Links and tabbables still need a mark that can be
+   seen: they get a change of surface instead of a line. */
+@mixin no-stroke {
+  border: 0 !important;
+  outline: none;
+
+  &:focus-visible,
+  &:focus-visible *,
+  &:focus-within {
+    outline: none;
+  }
+}

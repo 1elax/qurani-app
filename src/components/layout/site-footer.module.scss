@@ -1,0 +1,79 @@
+@use "../../styles/mixins" as *;
+
+.footer {
+  position: relative;
+  isolation: isolate;
+  margin-top: auto;
+  background-color: var(--background);
+  color: #fff3df;
+
+  &::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(0deg, #160e0be8 0%, #160e0b55 44%, transparent 68%),
+      url("/art/makkah-footer.webp") center 62% / cover no-repeat;
+    mask-image: linear-gradient(180deg, transparent 2%, #0008 30%, #000 62%);
+    content: "";
+    pointer-events: none;
+  }
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: clamp(23rem, 46vw, 42rem);
+  gap: 1.25rem;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding: clamp(10rem, 24vw, 24rem) clamp(1rem, 4vw, 2.5rem) clamp(2rem, 5vw, 4.25rem);
+  text-align: center;
+}
+
+.blessing {
+  font-family: var(--font-arabic);
+  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  color: #ead7bb;
+  text-shadow: 0 2px 8px #160e0b;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.1rem;
+}
+
+.link {
+  padding: 0.3rem 0.1rem;
+  color: #ead7bb;
+  font-size: 0.8125rem;
+  @include quiet-transition(color);
+
+  &:hover {
+    color: #fff3df;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.note {
+  max-width: 44rem;
+  color: #ead7bb;
+  font-size: 0.75rem;
+  line-height: 1.9;
+}
+
+.inline {
+  color: #fff3df;
+  @include quiet-transition(color);
+
+  &:hover {
+    color: #f6cb92;
+  }
+}

@@ -1,0 +1,101 @@
+/* The palette is the one the site is drawn with: a page of parchment in
+   daylight, a page of ink at night. Every other file reads these and never
+   a colour of its own. These live in a placeholder, which Sass expands
+   only where a page asks for them, so no page repeats the whole palette. */
+
+%palette {
+  --background: #f7f3e9;
+  --foreground: #2d241b;
+  --card: #ece3d2;
+  --card-foreground: #2d241b;
+  --popover: #f7f3e9;
+  --popover-foreground: #2d241b;
+  --primary: #94724d;
+  --primary-foreground: #fffaf0;
+  --secondary: #e4d8c2;
+  --secondary-foreground: #2d241b;
+  --muted: #e6dcc9;
+  --muted-foreground: #7d6e5c;
+  --accent: #4a3827;
+  --accent-foreground: #fff8ea;
+  --destructive: hsl(0 84.2% 60.2%);
+  --destructive-foreground: hsl(210 40% 98%);
+  --border: #d8cbb4;
+  --input: #fffaf0;
+  --ring: #94724d;
+  --chart-1: #d95e3f;
+  --chart-2: #238b7f;
+  --chart-3: #325e71;
+  --chart-4: #b88b28;
+  --chart-5: #d9823f;
+  --radius: 0.375rem;
+  --sidebar: hsl(0 0% 100%);
+  --sidebar-foreground: hsl(222.2 84% 4.9%);
+  --sidebar-primary: hsl(222.2 47.4% 11.2%);
+  --sidebar-primary-foreground: hsl(210 40% 98%);
+  --sidebar-accent: hsl(210 40% 96%);
+  --sidebar-accent-foreground: hsl(222.2 84% 4.9%);
+  --sidebar-border: hsl(214.3 31.8% 91.4%);
+  --sidebar-ring: hsl(222.2 84% 4.9%);
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-serif: ui-serif, Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, monospace;
+  --letter-spacing: 0em;
+  --spacing: 0.25rem;
+
+  /* Type in Arabic, added to the palette: the Quran's own hand, a text face
+     for commentary, and a Kufic for headings. */
+  --font-quran: "Amiri Quran", "Amiri", serif;
+  --font-arabic: "Amiri", "Noto Naskh Arabic", serif;
+  --font-kufi: "Noto Kufi Arabic", "Noto Sans Arabic", sans-serif;
+  --font-ui: "Noto Sans Arabic", "Noto Naskh Arabic", system-ui, sans-serif;
+  --measure: 68rem;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* The light that falls on a surface. Daylight is white; at night it is
+     almost nothing, so a card's top lip never turns into a drawn line. */
+  --bevel: #ffffff;
+}
+
+%dark-palette {
+  --background: #17130f;
+  --foreground: #f5efe2;
+  --card: #241d16;
+  --card-foreground: #f5efe2;
+  --popover: #241d16;
+  --popover-foreground: #f5efe2;
+  --primary: #b0906a;
+  --primary-foreground: #17120d;
+
+  --bevel: rgba(255, 255, 255, 0.09);
+  --secondary: #3a2d21;
+  --secondary-foreground: #f5efe2;
+  --muted: #2b231b;
+  --muted-foreground: #b8ad9d;
+  --accent: #e8e0d4;
+  --accent-foreground: #221b16;
+  --destructive: hsl(0 84.2% 60.2%);
+  --destructive-foreground: hsl(210 40% 98%);
+  --border: #413830;
+  --input: #241d16;
+  --ring: #b0906a;
+  --chart-1: #ef7e61;
+  --chart-2: #46b9aa;
+  --chart-3: #6c9aac;
+  --chart-4: #f0ca70;
+  --chart-5: #ffb375;
+  --radius: 0.63rem;
+  --sidebar: hsl(222.2 84% 4.9%);
+  --sidebar-foreground: hsl(210 40% 98%);
+  --sidebar-primary: hsl(210 40% 98%);
+  --sidebar-primary-foreground: hsl(222.2 47.4% 11.2%);
+  --sidebar-accent: hsl(217.2 32.6% 17.5%);
+  --sidebar-accent-foreground: hsl(210 40% 98%);
+  --sidebar-border: hsl(217.2 32.6% 17.5%);
+  --sidebar-ring: hsl(222.2 84% 4.9%);
+  --font-sans: Manrope, sans-serif;
+  --font-serif: Playfair Display, serif;
+  --font-mono: IBM Plex Mono, monospace;
+  --letter-spacing: 0em;
+  --spacing: 0.25rem;
+}

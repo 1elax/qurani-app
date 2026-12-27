@@ -1,0 +1,38 @@
+.figure {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: .35rem;
+  width: 100%;
+  min-width: 0;
+}
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 42rem;
+  border-radius: .65rem;
+  background: #18130f;
+}
+
+.notice {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  min-height: 12rem;
+  margin: 0;
+  padding: .85rem;
+  color: var(--muted-foreground);
+  width: 100%;
+  border-radius: .65rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+.notice button {
+  padding: .55rem .9rem;
+  border-radius: .45rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  cursor: pointer;
+}
+.caption { color: var(--muted-foreground); font-size: .74rem; }

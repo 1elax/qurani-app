@@ -1,0 +1,404 @@
+/* Dashboard shell only: public site styles remain untouched. */
+body:has([data-biyusr-dashboard]){padding-bottom:0!important;background:#17130f;overflow:auto}
+body:has([data-biyusr-dashboard])::after{display:none}
+body:has([data-biyusr-dashboard]) [data-site-page]>:not(main){display:none!important}
+body:has([data-biyusr-dashboard]) [data-site-page]>main{margin:0!important;padding:0!important;width:auto!important;max-width:none!important}
+body:has([data-biyusr-dashboard]) > :is(aside,footer){display:none!important}
+.bd-root,.bd-dialog{--bd-bg:#17130f;--bd-side:#1b1612;--bd-card:#201a15;--bd-line:#332a22;--bd-accent:#b0906a;--bd-text:#f2e8dc;--bd-muted:#9a8c7e;color:var(--bd-text);font-family:"Noto Sans Arabic",sans-serif;font-size:13px;letter-spacing:0;line-height:1.7;color-scheme:dark}
+.bd-root{display:flex;min-height:100dvh;background:var(--bd-bg)}
+.bd-root *{box-sizing:border-box}
+.bd-root button,.bd-dialog button{cursor:pointer;border:0;font:inherit;line-height:1.4}
+.bd-root button:disabled,.bd-dialog button:disabled{opacity:.45;cursor:not-allowed}
+.bd-root :is(button,a,input,select):focus-visible,.bd-dialog :is(button,a,input):focus-visible{outline:2px solid var(--bd-accent);outline-offset:2px}
+.bd-root h1{font-size:26px;line-height:1.5;font-weight:700}
+.bd-root h2{font-size:15px;line-height:1.6}
+.bd-root small{font-size:11px;color:var(--bd-muted)}
+.bd-root p{color:var(--bd-muted);font-size:12px}
+.bd-rail{width:72px;background:#14110e;border-inline-end:1px solid var(--bd-line);height:100dvh;position:sticky;top:0;display:flex;flex-direction:column;align-items:center;padding:19px 11px;gap:15px;flex-shrink:0}
+.bd-rail-logo,.bd-server-icon{display:flex;align-items:center;justify-content:center;width:43px;height:43px;border-radius:12px;background:#292017!important;border:1px solid #3a2d20!important;color:#bfa17f}
+.bd-rail-logo{background:transparent!important;border:0!important}
+.bd-rail-logo img,.bd-server-icon img{border-radius:10px}
+.bd-server-icon.active{outline:2px solid var(--bd-accent);outline-offset:3px}
+.bd-add{border:1px dashed #604b38!important}
+.bd-rail-spacer{flex:1}
+.bd-separator{height:1px;width:100%;background:var(--bd-line);margin:8px 0}
+.bd-sidebar{width:273px;flex-shrink:0;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;background:var(--bd-side);border-inline-end:1px solid var(--bd-line);padding:20px 15px;overflow:auto}
+.bd-brand{display:flex;align-items:center;justify-content:space-between;padding:0 7px;margin-bottom:21px}
+.bd-brand>img{object-fit:contain;object-position:right}
+.bd-badge{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:3px 9px;border:1px solid #4b3c2c;background:#30251b;border-radius:6px;color:#c4a986;font-size:10px;font-weight:600}
+.bd-side-profile{border:1px solid var(--bd-line);border-radius:10px;overflow:hidden;margin:0 0 22px}
+.bd-cover{height:70px;background:linear-gradient(90deg,#17130f3a,#17130f8a),url('/art/makkah-banner.webp') center 47%/cover}
+.bd-side-person{display:flex;align-items:center;gap:12px;padding:10px 11px 13px;margin-top:-14px}
+.bd-side-person b,.bd-side-person small,.bd-module-info b,.bd-module-info small,.bd-row small{display:block}
+.bd-avatar{border-radius:50%;border:2px solid #453525;object-fit:cover}
+.bd-nav-group{border-bottom:1px solid var(--bd-line);padding-bottom:13px;margin-bottom:13px}
+.bd-nav-group:last-child{border:0}
+.bd-nav-title{display:block;color:#817468;font-size:11px;padding:0 10px 9px}
+.bd-nav{width:100%;display:flex;align-items:center;gap:10px;padding:11px 10px;margin:2px 0;background:transparent!important;color:#b5a798;text-align:start;border-radius:7px;position:relative}
+.bd-nav img{opacity:.7}
+.bd-nav:hover{background:#2c231b!important}
+.bd-nav.active{background:#362a20!important;color:#dfc5a4}
+.bd-nav.active img{opacity:1}
+.bd-active-dot{width:6px;height:6px;background:var(--bd-accent);border-radius:50%;margin-inline-start:auto}
+.bd-sidebar-bottom{margin-top:auto;color:#817468;font-size:11px;padding:19px 7px 0}
+.bd-sidebar-bottom a{color:var(--bd-accent)}
+.bd-shell{flex:1;min-width:0;display:flex;flex-direction:column}
+.bd-top{height:71px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 27px;border-bottom:1px solid var(--bd-line);background:#191510;position:sticky;top:0;z-index:3}
+.bd-breadcrumb,.bd-top-actions,.bd-search{display:flex;align-items:center;gap:12px;color:var(--bd-muted)}
+.bd-breadcrumb{white-space:nowrap}
+.bd-breadcrumb b{color:var(--bd-text)}
+.bd-slash{color:#564638}
+.bd-top-actions{gap:12px}
+.bd-search{height:36px;border:1px solid var(--bd-line);border-radius:7px;background:#211a14;padding:0 8px;width:220px}
+.bd-search .bd-input{border:0!important;background:transparent!important;padding:0!important;width:100%;min-width:0;height:32px}
+.bd-search kbd{font:10px monospace;white-space:nowrap;border:1px solid #46392d;padding:2px 4px;border-radius:4px}
+.bd-lang,.bd-top-setting{background:transparent!important;color:#b4a698;display:flex;gap:7px;align-items:center}
+.bd-login,.bd-signout{border:1px solid #705336;background:#392a1d;padding:7px 12px;border-radius:7px;color:#d5b995;font-size:11px;white-space:nowrap}
+.bd-main{max-width:1450px;width:100%;margin:auto;padding:29px 29px 15px;min-height:calc(100dvh - 71px)}
+.bd-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.bd-eyebrow{font-size:11px;color:var(--bd-accent);margin-bottom:4px}
+.bd-eyebrow span{display:inline-block;width:5px;height:5px;background:var(--bd-accent);border-radius:100%;margin-inline-end:5px}
+.bd-heading p{margin-top:5px}
+.bd-hero{height:210px;display:flex;align-items:center;padding:30px 36px;border-radius:12px;border:1px solid #453729;background:linear-gradient(90deg,#17130f19 0%,#17130fa8 52%,#21170ff5 100%),url('/art/makkah-banner.webp') center 55%/cover;overflow:hidden;margin-bottom:20px}
+.bd-hero>div{max-width:410px}
+.bd-hero h2{font-family:"Amiri",serif;font-size:34px;font-weight:700;color:#e9d8c1}
+.bd-hero p{color:#cab59e;font-size:12px;margin:5px 0 19px}
+.bd-hero-kicker{font-size:11px;letter-spacing:1px;color:#c8a67d}
+.bd-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #795b3e!important;background:#94724d!important;color:#fff3e3!important;border-radius:7px;padding:9px 14px;font-size:12px!important;font-weight:600;min-height:35px}
+.bd-button:hover{background:#a88761!important}
+.bd-secondary{background:#30261d!important;border-color:#493a2d!important;color:#d9c4a8!important}
+.bd-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:25px}
+.bd-card{border:1px solid var(--bd-line);border-radius:10px;background:var(--bd-card);overflow:hidden;margin-bottom:16px}
+.bd-stats .bd-card{display:flex;align-items:center;gap:15px;padding:18px 19px;margin:0}
+.bd-stats .bd-card h2{font:600 24px/1.5 "Noto Sans Arabic",sans-serif;color:#e9d7c2}
+.bd-two-col{display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,1fr);gap:19px}
+.bd-section-label{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.bd-section-label button{background:transparent;color:var(--bd-accent);font-size:11px}
+.bd-module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.bd-module{border:1px solid var(--bd-line)!important;border-radius:10px;overflow:hidden;background:var(--bd-card)!important;text-align:start;color:var(--bd-text)}
+.bd-module:hover{border-color:#765a3d!important}
+.bd-module-art{height:82px;background-size:cover;background-position:center;position:relative}
+.bd-module-art::after{position:absolute;inset:0;content:"";background:linear-gradient(0deg,#201a1573,transparent)}
+.bd-module-info{display:flex;align-items:center;gap:8px;padding:13px 10px}
+.bd-module-info b{font-size:11px;white-space:nowrap}
+.bd-module-info small{font-size:10px;white-space:normal}
+.bd-aside-content{padding-top:0}
+.bd-card-head{display:flex;align-items:center;gap:12px;justify-content:space-between;border-bottom:1px solid var(--bd-line);padding:15px 18px}
+.bd-card-head h2{margin-inline-end:auto}
+.bd-card-content{padding:14px 18px}
+.bd-card-content>.bd-button{margin-top:12px}
+.bd-card-content>p{margin-bottom:9px}
+.bd-reading-card{background:linear-gradient(90deg,#211a15d9,#211a15f2),url('/art/home/mushaf.webp') center/cover}
+.bd-offline,.bd-notice{display:flex;align-items:center;gap:10px;color:#cbb397;background:#2c231a;border:1px solid #493522;padding:12px 15px;border-radius:8px;margin-bottom:18px;font-size:12px}
+.bd-notice button{background:none;color:inherit;margin-inline-start:auto}
+.bd-alert .bd-card-content{display:flex;align-items:center;gap:12px}
+.bd-alert .bd-card-content>.bd-button{margin:0 0 0 auto}
+.bd-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:6px 0 13px}
+.bd-field{display:flex;flex-direction:column;gap:5px;color:#cfbda7;font-weight:500}
+.bd-input{border:1px solid #46372a!important;border-radius:7px;padding:8px 11px;background:#17130f!important;color:#e3d1bb;min-height:38px;width:100%;font-size:12px;direction:ltr}
+.bd-input::placeholder{color:#786c61}
+.bd-input:focus{border-color:#b0906a!important}
+.bd-input[type=color]{padding:5px}
+.bd-row{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--bd-line);padding:13px 0}
+.bd-row:last-child{border:0}
+.bd-row>.bd-button,.bd-row-actions{margin-inline-start:auto;display:flex;align-items:center;gap:10px}
+.bd-switch{background:#453629!important;border:1px solid #514030!important;width:35px;height:21px;border-radius:20px;padding:2px;display:flex}
+.bd-switch[data-state=checked]{background:#94724d!important;justify-content:flex-end}
+.bd-thumb{width:15px;height:15px;border-radius:50%;background:#e4d1b6}
+.bd-preview-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.bd-preview-item{border:1px solid var(--bd-line)!important;padding:15px;background:#17130f!important;color:var(--bd-text);border-radius:8px;display:grid;justify-items:center;gap:5px}
+.bd-empty{display:flex;flex-direction:column;align-items:center;gap:12px;padding:40px;text-align:center}
+.bd-footer{border-top:1px solid var(--bd-line);margin-top:25px;padding:17px 0;display:flex;justify-content:space-between;color:#827468;font-size:11px}
+.bd-mobile-btn{display:none}
+.bd-dialog-overlay{position:fixed;inset:0;background:#0009;z-index:1000}
+.bd-dialog{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:1001;max-width:calc(100vw - 30px);width:430px;border:1px solid #4c3a29;background:#211a14;border-radius:12px;box-shadow:0 20px 70px #0009;padding:25px}
+.bd-dialog h2{font-size:19px;color:#e9d7c2;margin-bottom:9px}
+.bd-dialog p{color:var(--bd-muted)}
+.bd-dialog-close{position:absolute;top:16px;left:16px;background:none;color:var(--bd-muted)}
+.bd-dialog-actions{display:flex;justify-content:flex-end;gap:10px;border-top:1px solid var(--bd-line);margin-top:21px;padding-top:17px}
+.bd-discord-preview{background:#2c2d30;padding:15px;border-radius:9px;margin-top:17px;color:#ececec}
+.bd-discord-preview>div:first-child{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.bd-discord-preview .bd-embed{display:grid;gap:8px;background:#232428;border-inline-start:4px solid #94724d;padding:14px;border-radius:5px}
+.bd-embed small{color:#aaa}
+@media(max-width:1150px){.bd-sidebar{width:230px}.bd-module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bd-search{width:155px}.bd-top{padding:0 16px}.bd-main{padding:24px 20px}}
+@media(max-width:900px){.bd-sidebar{width:215px}.bd-two-col{grid-template-columns:1fr}.bd-aside-content{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.bd-breadcrumb>span:not(.bd-slash){display:none}.bd-search kbd{display:none}.bd-module-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.bd-rail{width:60px}}
+@media(max-width:740px){.bd-sidebar{display:none;position:fixed;inset-block:0;inset-inline-start:55px;width:245px;z-index:12}.bd-sidebar.bd-open{display:flex;box-shadow:0 0 60px #000a}.bd-rail{width:55px;padding:14px 6px}.bd-server-icon{width:39px;height:39px}.bd-mobile-btn{display:flex;background:none;color:var(--bd-muted)}.bd-top-actions{gap:6px}.bd-top-setting,.bd-lang,.bd-search,.bd-slash{display:none}.bd-top{height:59px;padding:0 12px}.bd-main{padding:17px 13px}.bd-heading h1{font-size:23px}.bd-hero{height:185px;padding:23px}.bd-hero h2{font-size:27px}.bd-stats{gap:6px}.bd-stats .bd-card{padding:10px 5px;flex-direction:column;align-items:center;text-align:center;gap:4px}.bd-module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bd-module-info{padding:10px 7px}.bd-module-info img{width:23px;height:23px}.bd-aside-content,.bd-fields{grid-template-columns:1fr}.bd-preview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bd-row{gap:6px}.bd-row-actions{gap:5px}.bd-row-actions>.bd-button{padding:6px}.bd-footer span{display:none}}
+@media(prefers-reduced-motion:reduce){.bd-root *{scroll-behavior:auto!important}}
+
+.bd-tooltip{background:#32271e;color:#e3cfb5;font-size:11px;padding:6px 10px;border-radius:5px;border:1px solid #604735;z-index:1500}
+.bd-tooltip-arrow{fill:#604735}
+.bd-profile-intro{display:flex;gap:15px;align-items:center;flex-wrap:wrap;margin:18px 0}
+.bd-profile-intro h2{margin-inline-end:auto}
+
+/* Flat surface treatment: no decorative outlines on cards or controls.
+   Section separators and keyboard focus rings remain deliberately visible. */
+.bd-card,.bd-module,.bd-hero,.bd-side-profile,.bd-preview-item,.bd-dialog,
+.bd-offline,.bd-notice,.bd-search,.bd-input,.bd-badge,.bd-login,.bd-signout,
+.bd-button,.bd-secondary,.bd-server-icon,.bd-switch,.bd-tooltip{
+ border-color:transparent!important;
+}
+.bd-card,.bd-module,.bd-preview-item{background-color:#211b16!important}
+.bd-hero,.bd-side-profile{border:0!important}
+.bd-input{background:#18140f!important}
+.bd-search{background:#211a14!important}
+.bd-root :is(button,a,input,select):focus-visible,.bd-dialog :is(button,a,input):focus-visible{
+ outline:2px solid var(--bd-accent);outline-offset:2px
+}
+.bd-module:hover,.bd-preview-item:hover{background-color:#2c241d!important}
+.bd-server-icon.active{outline:2px solid var(--bd-accent)}
+.bd-rail,.bd-sidebar,.bd-top,.bd-card-head,.bd-nav-group,.bd-row,.bd-footer,.bd-dialog-actions{border-color:var(--bd-line)}
+
+/* Bare line icons in the dashboard; Discord bot icon assets stay intact. */
+.bd-avatar{border:0!important}
+.bd-server-icon,.bd-rail-logo{background:transparent!important;border:0!important}
+.bd-server-icon:hover{background:#2d231b!important}
+.bd-server-icon.active{outline:none}
+.bd-server-icon.active::after{content:"";position:absolute;inset-inline-start:-5px;height:20px;width:3px;background:#b0906a;border-radius:2px}
+.bd-server-icon{position:relative}
+.bd-nav img{opacity:1}
+.bd-active-dot{display:none!important}
+.bd-nav.active{background:#30261d!important;color:#e1c8a5}
+
+/* Keep the complete banner artwork, measured at its original 2021:778 ratio.
+   Its own dark edge blends into the surrounding dashboard surface. */
+.bd-hero{
+ height:270px;
+ background-color:#21170f;
+ background-image:linear-gradient(90deg,transparent 24%,#21170f22 50%,#21170f 100%),url('/art/makkah-banner.webp');
+ background-position:center,left center;
+ background-size:100% 100%,contain;
+ background-repeat:no-repeat;
+}
+.bd-cover{
+ height:auto;
+ aspect-ratio:2021 / 778;
+ background-size:100% 100%,contain;
+ background-position:center;
+ background-repeat:no-repeat;
+}
+.bd-search,.bd-search .bd-input,.bd-search kbd,.bd-module,.bd-module:hover,
+.bd-preview-item,.bd-preview-item:hover,.bd-button,.bd-button:hover,
+.bd-nav,.bd-nav:hover,.bd-nav.active,.bd-input,.bd-input:hover,
+.bd-login,.bd-signout,.bd-server-icon,.bd-server-icon:hover,.bd-badge,
+.bd-side-profile,.bd-hero,.bd-card,.bd-tooltip,.bd-switch,.bd-dialog{
+ border:0!important;box-shadow:none;
+}
+.bd-search kbd{background:transparent;padding:2px 4px}
+.bd-root :is(button,a,input,select):focus-visible,.bd-dialog :is(button,a,input):focus-visible{
+ outline:2px solid var(--bd-accent);outline-offset:2px;
+}
+@media(max-width:740px){
+ .bd-hero{height:auto;min-height:260px;background-position:center,left top;background-size:100% 100%,100% auto;align-items:end;padding:18px}
+ .bd-hero>div{padding-top:70px}
+}
+
+/* Shadcn switch — logical movement respects RTL/LTR. */
+.bd-toggle{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.bd-toggle>span{font-size:11px;font-weight:500;color:#a39586}
+.bd-toggle .bd-toggle-on{color:#d9ba92}
+.bd-switch{position:relative;display:inline-block!important;width:42px;height:24px;flex:0 0 42px;padding:0!important;border:0!important;border-radius:999px;background:#463a30!important;box-shadow:none!important;transition:background-color .18s ease}
+.bd-switch[data-state=checked]{background:#a88761!important}
+.bd-thumb{position:absolute;top:3px;inset-inline-start:3px;display:block;width:18px;height:18px;border:0;border-radius:50%;background:#d1c5b7;transition:inset-inline-start .18s ease,background-color .18s ease}
+.bd-switch[data-state=checked] .bd-thumb{inset-inline-start:21px;background:#fff4e5}
+.bd-switch[data-disabled]{opacity:.58;cursor:not-allowed}
+.bd-brand{justify-content:flex-start}
+.bd-profile-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr);gap:20px;align-items:start;margin:10px 0 16px}
+.bd-profile-layout .bd-fields{margin:0}
+.bd-live-preview{background:#18140f;border-radius:10px;overflow:hidden;padding:15px}
+.bd-live-top{margin-bottom:13px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bd-live-top h3{font-size:13px}
+.bd-profile-banner{position:relative;aspect-ratio:2021/778;background:#241a12;border-radius:7px;overflow:hidden}
+.bd-profile-preview-info{display:flex;gap:10px;align-items:center;padding:0 9px;margin-top:-13px;position:relative}
+.bd-preview-avatar{object-fit:cover;border-radius:50%;background:#261e17}
+.bd-profile-preview-info h3{font-size:15px;margin-top:11px}
+.bd-profile-preview-bio{padding:10px 7px;color:#b0a192!important;overflow-wrap:anywhere}
+.bd-response-label{display:block;margin:13px 0 6px}
+.bd-live-message{display:flex;align-items:flex-start;gap:10px;border-inline-start:3px solid #94724d;background:#251e17;border-radius:6px;padding:13px}
+.bd-live-message b{font-size:12px}
+.bd-live-message p{margin:4px 0}
+@media(max-width:1000px){.bd-profile-layout{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.bd-switch,.bd-thumb{transition:none!important}}
+/* Search palette, with cmdk keyboard navigation and Radix focus trapping. */
+.bd-search-trigger{justify-content:flex-start;color:#a89a8a;text-align:start}
+.bd-search-trigger span{flex:1}
+.bd-search-trigger:hover{background:#2a2119!important}
+.bd-command-dialog{width:min(550px,calc(100vw - 24px));max-height:80dvh;padding:0;overflow:hidden}
+.bd-command-title{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.bd-command-description{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.bd-command{display:flex;flex-direction:column}
+.bd-command-input{display:flex;align-items:center;gap:13px;padding:17px 20px;border-bottom:1px solid #352a20;color:#b0906a}
+.bd-command-input input{width:100%;min-width:0;background:transparent;border:0!important;outline:0!important;font-family:inherit;color:#f0e4d7}
+.bd-command-input input::placeholder{color:#958779}
+.bd-command-esc{padding:3px 8px;border:0!important;border-radius:5px;background:#30261d;color:#baa181;font-size:11px!important}
+.bd-command-list{max-height:min(390px,55dvh);overflow:auto;padding:9px 12px 14px;scroll-padding:10px}
+.bd-command-list [cmdk-group-heading]{padding:10px 11px 6px;color:#938476;font-size:10px}
+.bd-command-list [cmdk-group]:not(:last-child){padding-bottom:8px;border-bottom:1px solid #352a20;margin-bottom:6px}
+.bd-command-list [cmdk-item]{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:6px;color:#d5c2aa;cursor:pointer;user-select:none;outline:0}
+.bd-command-list [cmdk-item] small{margin-inline-start:auto;color:#8c7a67;font-size:10px}
+.bd-command-list [cmdk-item][data-selected=true]{background:#362a20;color:#f0d3a9}
+.bd-command-list [cmdk-item][data-selected=true] small{color:#c5a889}
+.bd-command-empty{text-align:center;padding:28px 15px;color:#a39586}
+.bd-command-footer{display:flex;gap:16px;align-items:center;padding:11px 18px;border-top:1px solid #352a20;color:#8c7a67;font-size:10px}
+.bd-discord-profile{background:#232428;color:#f2f3f5;border-radius:10px;overflow:hidden;padding-bottom:12px}
+.bd-discord-profile .bd-profile-banner{border-radius:0;aspect-ratio:5/2;background:#141518}
+.bd-discord-profile .bd-profile-preview-info{padding:0 15px;gap:10px;margin-top:-28px;align-items:flex-end}
+.bd-discord-profile .bd-preview-avatar{width:62px;height:62px;border-radius:50%;border:4px solid #232428!important;background:#202124}
+.bd-discord-profile-name h3{font-weight:700;font-size:16px;color:#fff}
+.bd-discord-profile-name small{color:#b5bac1;font-size:10px}
+.bd-discord-about{margin:15px 13px 0;padding:13px;background:#2b2d31;border-radius:7px}
+.bd-discord-about>b{display:block;color:#b5bac1;text-transform:uppercase;font:600 10px/1.4 sans-serif}
+.bd-discord-about .bd-profile-preview-bio{font-size:12px;line-height:1.65;padding:5px 0 0;color:#f2f3f5!important}
+/* Sidebar banner is a full bleed media area, not a card inset. */
+.bd-side-profile{margin-inline:-15px;margin-bottom:22px;padding:0;background:transparent;overflow:visible;border-radius:0}
+.bd-side-profile .bd-cover{position:relative;width:100%;height:auto;aspect-ratio:auto;overflow:hidden;border-radius:0;background:none}
+.bd-cover-image{display:block;width:100%;height:auto;object-fit:contain;margin:0}
+.bd-side-person{padding:8px 15px 11px;margin-top:-18px;position:relative;z-index:1;min-width:0;gap:11px}
+.bd-side-person>div{padding-top:15px;min-width:0}
+.bd-side-person b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bd-side-person .bd-avatar{object-fit:cover;width:46px;height:46px;flex-shrink:0}
+.bd-sidebar{padding-block-start:0!important}
+.bd-sidebar .bd-side-profile{margin-block-start:0}
+.bd-reminder-option{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid var(--bd-line)}
+.bd-reminder-option small{display:block}
+.bd-quran-preview .bd-discord-preview{margin-top:0}
+.bd-quran-preview .bd-embed{max-height:280px;overflow:auto}
+.bd-quran-verses{direction:rtl;text-align:right;font-family:"Amiri Quran","Amiri",serif;font-size:17px!important;line-height:1.9!important;color:#f2f3f5!important}
+.bd-quran-verses{white-space:pre-line}
+/* Verified bot-installation gate: full-width artwork fades into the empty state. */
+.bd-install-empty{position:relative;overflow:hidden;border-radius:12px;background:#211a14;min-height:420px}
+.bd-install-banner{height:210px;background:url('/art/makkah-banner.webp') left center / cover no-repeat;mask-image:linear-gradient(to bottom,#000 15%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 15%,transparent 100%)}
+.bd-install-content{position:relative;display:flex;align-items:center;flex-direction:column;gap:13px;text-align:center;margin-top:-61px;padding:0 24px 38px}
+.bd-install-content>img{border-radius:14px}
+.bd-install-content h2{font-size:22px;color:#e8d7c4;max-width:32rem}
+.bd-install-content p{max-width:33rem;font-size:13px;margin-bottom:4px}
+.bd-install-content>.bd-button{min-width:205px}
+/* Dashboard onboarding: no management information or sidebar before verification. */
+.bd-onboarding{display:flex!important;min-height:100dvh;align-items:center;justify-content:center;padding:20px;background:#17130f}
+.bd-onboarding-shell{width:min(100%,660px);overflow:hidden;border-radius:15px;background:#211a14}
+.bd-onboarding-hero{height:220px;background:url('/art/makkah-banner.webp') left center/cover no-repeat;mask-image:linear-gradient(180deg,#000 15%,transparent 100%);-webkit-mask-image:linear-gradient(180deg,#000 15%,transparent 100%)}
+.bd-onboarding-content{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;margin-top:-65px;padding:0 22px 34px}
+.bd-onboarding-logo{border-radius:14px;object-fit:cover}
+.bd-onboarding-content h1{font-size:23px!important;color:#edddc9}
+.bd-onboarding-content p{max-width:420px;color:#b3a18e}
+.bd-onboarding-content .bd-button{min-width:225px}
+.bd-onboarding-account{display:flex;align-items:center;gap:12px;color:#e0c7a8}
+.bd-onboarding-link{color:#b0906a;background:none!important;font:inherit;text-decoration:none}
+.bd-onboarding-select{display:grid;gap:6px;width:min(100%,340px);text-align:start;color:#b8a087}
+.bd-onboarding-select .bd-input{direction:rtl}
+.bd-onboarding-message{font-size:12px!important;color:#d7b88d!important}
+@media(max-width:560px){.bd-onboarding{padding:12px}.bd-onboarding-hero{height:175px}.bd-onboarding-content h1{font-size:20px!important}}
+.bd-onboarding,.bd-owner-bootstrap{font-family:var(--font-ui)}
+.bd-onboarding h1,.bd-onboarding h2,.bd-owner-bootstrap h2{font-family:var(--font-arabic)}
+.bd-onboarding .bd-button,.bd-owner-bootstrap .bd-button{font-family:var(--font-arabic)!important}
+.bd-owner-bootstrap .bd-fields{grid-template-columns:1fr;margin-top:20px}
+.bd-adhkar-preview{display:grid;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--bd-line)}
+.bd-adhkar-preview>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.bd-adhkar-preview img{width:100%;height:auto;display:block;border-radius:8px}
+@media(max-width:650px){.bd-adhkar-preview>div{grid-template-columns:1fr}}
+/* Standalone account / installation flow: full viewport, no enclosing panel,
+   no separate logo, and the banner fades into the site's flat ink surface. */
+.bd-onboarding{padding:0!important;background:#17130f;display:block!important}
+.bd-onboarding-shell{width:100%;min-height:100dvh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:0;background:none}
+.bd-onboarding-hero{position:absolute;inset:0 0 auto;width:100%;height:clamp(310px,60vh,670px);background:url('/art/makkah-banner.webp') center 47% / cover no-repeat;mask-image:linear-gradient(180deg,#000 0%,#000 20%,transparent 100%);-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 20%,transparent 100%);pointer-events:none}
+.bd-onboarding-content{position:relative;z-index:1;width:100%;max-width:580px;margin:0;padding:clamp(140px,30vh,290px) 24px 70px;gap:15px}
+.bd-onboarding-content h1{font-size:clamp(24px,3vw,36px)!important;line-height:1.4}
+.bd-onboarding-content p{font-size:14px;line-height:1.9}
+.bd-onboarding-content .bd-button{min-width:260px;min-height:43px}
+.bd-onboarding-select{width:min(100%,380px)}
+.bd-onboarding-select .bd-input{height:45px;background:#241c15!important}
+.bd-onboarding-account{margin-bottom:3px}
+.bd-onboarding-link{margin-top:5px}
+@media(max-width:600px){.bd-onboarding-hero{height:45vh;background-position:left top}.bd-onboarding-content{padding:31vh 20px 50px}.bd-onboarding-content .bd-button{min-width:min(100%,260px)}}
+.bd-adhkar-card{display:grid;justify-items:start;gap:8px;min-width:0}
+.bd-adhkar-discord{width:min(100%,330px);display:grid;gap:8px;background:#2b2d31;border-radius:8px;padding:10px}
+.bd-adhkar-discord img{width:100%;height:auto;max-width:330px}
+.bd-adhkar-actions{display:flex;gap:6px;justify-content:flex-start}
+.bd-adhkar-actions .bd-button{background:#41434a!important;color:#f1f1f3!important}
+.bd-adhkar-actions .bd-button:disabled{background:#32343a!important}
+/* Signed-in, not-yet-selected dashboard: real shell and server rail,
+   deliberately empty main pane with no management menu or guild settings. */
+.bd-choose-shell .bd-rail{position:sticky;top:0}
+.bd-choose-main{flex:1;min-height:calc(100dvh - 71px);display:flex;align-items:center;justify-content:center;padding:35px 20px}
+.bd-choose-content{display:flex;flex-direction:column;align-items:center;text-align:center;gap:13px;max-width:420px;width:100%;margin-top:-45px}
+.bd-choose-content h1{font-size:25px;color:#eadaC8}
+.bd-choose-content p{font-size:13px}
+.bd-choose-content .bd-button{min-width:170px}
+.bd-choose-select{width:min(100%,300px);display:grid;gap:6px;text-align:start;color:#ad9c86;margin:10px 0}
+.bd-choose-select .bd-input{direction:rtl;background:#241c15!important;min-height:42px}
+.bd-choose-user{font-size:12px;color:#bca98f}
+@media(max-width:740px){.bd-choose-main{min-height:calc(100dvh - 59px)}.bd-choose-content{margin-top:0}}
+/* Guild images are edge-to-edge tiles, not padded personal avatars. */
+.bd-guild-tile{width:43px;height:43px;padding:0!important;border-radius:7px!important;background:#2d231a!important;overflow:visible}
+.bd-guild-tile>img{display:block;width:100%;height:100%;object-fit:cover;border-radius:7px}
+.bd-guild-avatar,.bd-guild-fallback{flex:0 0 46px;width:46px;height:46px;object-fit:cover;border:0!important;border-radius:9px;display:grid;place-items:center}
+.bd-guild-fallback{background:#34281e;color:#d2af89;font-weight:700}
+.bd-choose-shell .bd-choose-content h1{font-size:24px}
+@media(max-width:740px){.bd-guild-tile{width:39px;height:39px}}
+.bd-mini-guild{width:29px!important;height:29px!important;flex:0 0 29px!important;object-fit:cover;border-radius:6px;border:0!important}
+.bd-choose-user,.bd-onboarding-guild{display:flex;align-items:center;gap:9px}
+.bd-onboarding-guild .bd-guild-fallback{flex:0 0 46px}
+/* Visible inline Discord embed colors: no native popup, accessible swatches. */
+.bd-color-control{display:grid;gap:12px}
+.bd-color-swatches{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;width:min(100%,315px)}
+.bd-swatch{height:34px;min-width:0;padding:0!important;border:0!important;border-radius:6px!important;display:grid;place-items:center;position:relative}
+.bd-swatch-check{display:grid;place-items:center;min-width:18px;height:18px;border-radius:4px;background:#14110eaa;color:white;font-size:12px}
+.bd-color-hex{width:min(100%,315px);display:flex;align-items:center;gap:9px}
+.bd-color-current{width:44px;height:44px;flex:none;border-radius:7px}
+.bd-color-hex label{flex:1;min-width:0;display:grid;gap:4px}
+.bd-color-hex label>span{font-size:11px}
+.bd-design-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.bd-design-preview{margin-top:0!important;width:min(100%,430px)}
+.bd-design-layout .bd-field>.bd-button{justify-self:start;margin-top:5px}
+@media(max-width:740px){.bd-design-layout{grid-template-columns:1fr}}
+/* Compact inline HEX picker: same height as an ordinary dropdown, anchored palette. */
+.bd-color-control{position:relative;display:block}
+.bd-color-row{display:flex;gap:6px;align-items:center;min-height:38px;background:#18140f;border-radius:7px;padding:4px 7px}
+.bd-color-row .bd-input{height:30px;min-height:0;padding:3px 5px;border:0!important;background:transparent!important;flex:1}
+.bd-color-trigger{display:flex;align-items:center;gap:7px;flex:none;border:0!important;background:none!important;color:#bca07e;padding:0!important}
+.bd-color-current{width:25px;height:25px;display:block;border-radius:4px}
+.bd-color-popover{position:absolute;inset-inline-start:0;top:calc(100% + 8px);width:min(250px,100%);z-index:4;background:#30261e;padding:12px;border-radius:9px;box-shadow:0 15px 35px #0006}
+.bd-color-popover>small{display:block;margin-bottom:8px}
+.bd-color-popover .bd-color-swatches{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.bd-color-popover .bd-swatch{height:27px;border-radius:4px!important}
+/* Custom HSV spectrum. All RGB colors are reachable by drag, sliders or HEX. */
+.bd-color-popover{width:246px;max-width:calc(100vw - 46px);z-index:15}
+.bd-color-sv{position:relative;height:144px;border-radius:6px;touch-action:none;cursor:crosshair;background-image:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,transparent);overflow:hidden}
+.bd-color-cursor{position:absolute;transform:translate(-50%,-50%);width:13px;height:13px;border:1.5px solid white;border-radius:50%;box-shadow:0 0 3px #000;pointer-events:none}
+.bd-color-range{display:grid;gap:5px;margin-top:10px;color:#ccbaa3;font-size:10px}
+.bd-color-range input{appearance:none!important;direction:ltr;height:10px;border-radius:99px;cursor:pointer;padding:0;border:0!important;outline:none;width:100%;margin:0;background:#604a37}
+.bd-color-range input::-webkit-slider-thumb{appearance:none;width:13px;height:13px;background:#f4e8d7;border-radius:50%;box-shadow:0 0 2px #0008}
+.bd-color-range input::-moz-range-thumb{width:13px;height:13px;border:none;background:#f4e8d7;border-radius:50%;box-shadow:0 0 2px #0008}
+.bd-hue-range{background:linear-gradient(to right,#ff0000,#ffff00,#00ff00,#00ffff,#0000ff,#ff00ff,#ff0000)!important}
+.bd-sat-range{background:linear-gradient(to right,#b5b3b1,#b0906a)!important}
+.bd-val-range{background:linear-gradient(to right,#000,#f5eee4)!important}
+.bd-color-secondary-ranges{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* One shared unsaved settings bar; visible only while the normalized draft differs. */
+.bd-save-bar{position:fixed;z-index:35;left:50%;bottom:22px;transform:translateX(-50%);width:min(874px,calc(100vw - 30px));display:flex;align-items:center;justify-content:space-between;gap:20px;background:#30251c;color:#e6cfae;border-radius:11px;padding:13px 19px;box-shadow:0 12px 45px #0008;animation:bd-save-appear .18s ease-out}
+.bd-save-message,.bd-save-actions{display:flex;align-items:center;gap:12px}
+.bd-save-message{font-size:13px}
+.bd-save-actions{flex:none}
+.bd-reset{background:none!important;color:#d4bb99;padding:9px 12px;text-decoration:underline;text-underline-offset:4px;font-size:12px}
+.bd-save-bar .bd-button{min-height:39px;min-width:125px}
+.bd-reminder-activation-note{margin:10px 0!important;color:#d5b68c!important}
+@keyframes bd-save-appear{from{opacity:0;bottom:14px}to{opacity:1;bottom:22px}}
+@media(max-width:600px){.bd-save-bar{gap:6px;flex-wrap:wrap;padding:12px;bottom:12px}.bd-save-message{font-size:12px}.bd-save-actions{margin-inline-start:auto}.bd-save-bar .bd-button{min-width:112px}}
+@media(prefers-reduced-motion:reduce){.bd-save-bar{animation:none}}
+.bd-quran-image-frame{background:#2b2d31;padding:9px;border-radius:8px;width:min(100%,360px);margin:8px 0}
+.bd-quran-image{width:100%;height:auto;display:block;border-radius:5px}
+.bd-quran-image-placeholder{min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:16px}
+/* Radix/shadcn Select: theme-matched portal, RTL, keyboard/typeahead, no native popup. */
+.bd-select-trigger{width:100%;min-height:38px;display:flex;align-items:center;justify-content:space-between;gap:9px;padding:8px 12px!important;background:#18140f!important;color:#e3d1bb;border:0!important;border-radius:7px;font-size:12px!important;text-align:start;white-space:nowrap;overflow:hidden}
+.bd-select-trigger>span:first-child{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.bd-select-trigger>span:last-child{flex:none;color:#b0906a}
+.bd-select-trigger[data-state=open]{background:#2a2119!important}
+.bd-select-trigger:disabled{opacity:.55;cursor:not-allowed}
+.bd-select-popup{z-index:1800;min-width:var(--radix-select-trigger-width);max-width:calc(100vw - 20px);max-height:min(340px,var(--radix-select-content-available-height));background:#2b221b;color:#e1cfb8;border:0;border-radius:9px;padding:5px;overflow:hidden;box-shadow:0 15px 36px #0007;font-family:var(--font-ui);font-size:12px;line-height:1.5;direction:rtl}
+.bd-select-viewport{padding:3px;max-height:min(320px,var(--radix-select-content-available-height));overflow:auto}
+.bd-select-option{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;min-height:32px;outline:0;border-radius:5px;cursor:pointer;user-select:none}
+.bd-select-option[data-highlighted]{background:#3c2d21;color:#f1d5af}
+.bd-select-option[data-state=checked]{color:#e4bf8e}
+.bd-select-option[data-disabled]{opacity:.35;cursor:not-allowed}
+.bd-select-check{font-size:13px;color:#c49c72;flex:none}
+.bd-select-scroll{display:grid;place-items:center;height:20px;color:#b0906a}
+.bd-select-up{transform:rotate(180deg)}
+.bd-root[data-dirty=true] .bd-main{padding-bottom:112px}

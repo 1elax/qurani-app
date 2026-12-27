@@ -1,0 +1,84 @@
+@use "../../styles/mixins" as *;
+
+/* The button keeps the shape of a button without a drawn edge: weight comes
+   from the flat fill alone. */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.95rem;
+  border: 0;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  cursor: pointer;
+  @include quiet-transition(background-color, color);
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.solid {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+
+  &:hover {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  &[data-playing="true"] {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+}
+
+.quiet {
+  background-color: color-mix(in srgb, var(--foreground) 6%, transparent);
+  color: var(--foreground);
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--foreground) 10%, transparent);
+  }
+}
+
+.chip {
+  padding: 0.4rem 0.7rem;
+  background-color: color-mix(in srgb, var(--foreground) 5%, transparent);
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+
+  &:hover {
+    color: var(--foreground);
+    background-color: color-mix(in srgb, var(--foreground) 9%, transparent);
+  }
+}
+
+.icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--foreground) 6%, transparent);
+  color: var(--foreground);
+  cursor: pointer;
+  @include quiet-transition(background-color, color);
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--foreground) 12%, transparent);
+  }
+
+  &[data-playing="true"] {
+    color: var(--primary-foreground);
+    background-color: var(--primary);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}

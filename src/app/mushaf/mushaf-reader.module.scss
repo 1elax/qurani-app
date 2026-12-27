@@ -1,0 +1,630 @@
+@use "../../styles/mixins" as *;
+
+/* The mushaf is a printed sheet: a flat page, a rubric at the head and a
+   folio at the foot. Everything on the page is set in the Quran's own
+   type, and the narrow column is held at about two words to the line so
+   the eye can come back to it. */
+
+.reader {
+  @include page-width(84rem);
+  padding-block: clamp(1rem, 3vw, 2rem) clamp(3rem, 6vw, 5rem);
+}
+
+.bar {
+  position: sticky;
+  top: var(--header-height, 4.25rem);
+  z-index: 20;
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 1.15rem;
+  pointer-events: none;
+}
+
+.partSelector {
+  position: relative;
+  width: 100%;
+  pointer-events: auto;
+}
+
+.partRail {
+  display: grid;
+  grid-template-columns: clamp(5rem, 12vw, 9rem) minmax(0, 1fr) clamp(5rem, 12vw, 9rem);
+  align-items: stretch;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  border-radius: 0.7rem;
+  background: var(--card);
+  box-shadow: 0 0.4rem 1rem rgba(0, 0, 0, 0.12);
+}
+
+.partStep,
+.partTrigger {
+  min-height: 3.25rem;
+  border-radius: 0.45rem;
+  color: var(--foreground);
+  cursor: pointer;
+  @include quiet-transition(background-color);
+
+  &:hover:not(:disabled),
+  &[aria-expanded="true"] {
+    background-color: color-mix(in srgb, var(--primary) 15%, var(--card));
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.partStep {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding-inline: 0.65rem;
+  background: color-mix(in srgb, var(--primary) 13%, var(--card));
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+
+  &:disabled {
+    opacity: 0.38;
+    cursor: default;
+  }
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+  }
+}
+
+.partTrigger {
+  display: grid;
+  grid-template-columns: auto minmax(0, max-content) auto;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.6rem, 2.5vw, 1.65rem);
+  padding: 0.35rem 0.55rem;
+  background: color-mix(in srgb, var(--background) 58%, var(--card));
+  text-align: start;
+}
+
+.partBrowse {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  color: var(--foreground);
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.partIndex {
+  display: grid;
+  place-items: center;
+  width: 2.45rem;
+  height: 2.45rem;
+  border-radius: 0.3rem;
+  background: color-mix(in srgb, var(--primary) 17%, var(--background));
+  color: var(--primary);
+  font-family: var(--font-kufi);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.partCurrent {
+  display: grid;
+  gap: 0.18rem;
+  min-width: 0;
+}
+
+.partName {
+  font-family: var(--font-kufi);
+  font-size: 0.83rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.partPage {
+  color: var(--muted-foreground);
+  font-family: var(--font-ui);
+  font-size: 0.69rem;
+}
+
+.partChevron {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: var(--muted-foreground);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+  transition: transform 160ms ease;
+}
+
+.partTrigger[aria-expanded="true"] .partChevron {
+  transform: rotate(180deg);
+}
+
+.partPopover {
+  position: absolute;
+  inset-inline-start: 0;
+  top: calc(100% + 0.15rem);
+  z-index: 30;
+  width: min(47rem, 100%);
+  padding: 0.85rem;
+  border-radius: 0.45rem;
+  background: var(--card);
+  box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.22);
+}
+
+.popoverHeading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 0 0.7rem;
+  padding: 0 0.2rem 0.65rem;
+  color: var(--foreground);
+  font-family: var(--font-kufi);
+  font-size: 0.78rem;
+
+  span:last-child {
+    color: var(--muted-foreground);
+    font-family: var(--font-ui);
+    font-size: 0.67rem;
+    font-weight: 400;
+  }
+}
+
+.partsGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.4rem;
+  max-height: min(58vh, 28rem);
+  overflow-y: auto;
+  padding: 0.1rem;
+  scrollbar-color: color-mix(in srgb, var(--primary) 55%, transparent) transparent;
+  scrollbar-width: thin;
+}
+
+.partOption {
+  display: grid;
+  grid-template-columns: 1.8rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  min-height: 3.35rem;
+  padding: 0.4rem 0.45rem;
+  border-radius: 0.3rem;
+  background: color-mix(in srgb, var(--background) 55%, transparent);
+  color: var(--foreground);
+  text-align: start;
+  cursor: pointer;
+  @include quiet-transition(background-color);
+
+  &:hover {
+    background: color-mix(in srgb, var(--primary) 9%, var(--background));
+  }
+
+  &[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--primary) 13%, var(--background));
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.optionIndex {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  color: var(--muted-foreground);
+  font-family: var(--font-kufi);
+  font-size: 0.65rem;
+}
+
+.partOption[aria-pressed="true"] .optionIndex {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.optionText {
+  display: grid;
+  gap: 0.12rem;
+  min-width: 0;
+  font-family: var(--font-kufi);
+  font-size: 0.68rem;
+  line-height: 1.5;
+
+  small {
+    color: var(--muted-foreground);
+    font-family: var(--font-ui);
+    font-size: 0.62rem;
+  }
+}
+
+.optionCurrent {
+  grid-column: 2;
+  color: var(--primary);
+  font-family: var(--font-kufi);
+  font-size: 0.58rem;
+}
+
+.sheetWrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  align-items: start;
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+
+.sheetSlot {
+  position: relative;
+  min-width: 0;
+  min-height: var(--turn-height, 0px);
+}
+
+.sheetSlot:has(.curlOverlay:not(:empty)) > .sheet .ayah {
+  pointer-events: none;
+}
+
+.curlOverlay {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.sheet {
+  --frame-top: clamp(4.75rem, 11vw, 9rem);
+  --frame-side: clamp(0.45rem, 2vw, 1.65rem);
+  --frame-bottom: clamp(0.65rem, 1.8vw, 1.35rem);
+  --foreground: #fff4df;
+  --muted-foreground: #d8c5aa;
+  --primary: #dab37c;
+  --primary-foreground: #201711;
+
+  position: relative;
+  isolation: isolate;
+  padding: calc(var(--frame-top) + 0.5rem) calc(var(--frame-side) + clamp(0.65rem, 2vw, 1.3rem))
+    calc(var(--frame-bottom) + 0.65rem);
+  border-radius: 0.35rem;
+  background-color: #201711;
+  color: var(--foreground);
+  box-shadow: 0 0.75rem 2.25rem rgba(20, 12, 7, 0.15);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: solid transparent;
+    border-width: var(--frame-top) var(--frame-side) var(--frame-bottom);
+    border-image: url("/art/mushaf-folio.webp") 21% 3.25% 4% fill stretch;
+    pointer-events: none;
+  }
+}
+
+.rubric {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  color: var(--muted-foreground);
+  font-family: var(--font-kufi);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+}
+
+.rubricName {
+  color: var(--primary);
+}
+
+.text {
+  font-family: var(--font-quran);
+  font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+  line-height: 2.35;
+  text-align: center;
+}
+
+.surahRule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-block: 1.35rem 0.5rem;
+  padding-block: 0.4rem;
+  font-family: var(--font-kufi);
+  font-size: 0.8125rem;
+}
+
+.surahName {
+  letter-spacing: 0.06em;
+}
+
+.surahMeta {
+  color: var(--muted-foreground);
+  font-size: 0.6875rem;
+}
+
+.bismillah {
+  display: block;
+  margin-block: 0.4rem 0.6rem;
+  color: var(--primary);
+  font-family: var(--font-quran);
+  font-size: 1.05em;
+  text-align: center;
+}
+
+.ayah {
+  display: inline;
+  padding: 0.05em 0.1em;
+  border: 0;
+  border-radius: 0.2rem;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  @include quiet-transition(background-color, color);
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--primary) 12%, transparent);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.ayahOpen {
+  background-color: color-mix(in srgb, var(--primary) 16%, transparent);
+}
+
+/* the ayah number in the printed mushaf: a najma holding the number */
+.ornament {
+  width: 1.9em;
+  height: 1.9em;
+  margin-inline: 0.2em;
+  font-size: 0.52em;
+  vertical-align: middle;
+}
+
+.dot {
+  display: inline-block;
+  width: 0.28em;
+  height: 0.28em;
+  margin-inline-start: 0.15em;
+  border-radius: 50%;
+  background-color: var(--primary);
+  vertical-align: super;
+}
+
+.folio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 0.75rem;
+  font-family: var(--font-kufi);
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.turn {
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.3rem;
+  background-color: transparent;
+  color: var(--muted-foreground);
+  font: inherit;
+  cursor: pointer;
+  @include quiet-transition(background-color, color);
+
+  &:hover:not(:disabled) {
+    color: var(--foreground);
+    background-color: var(--muted);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.number {
+  font-family: var(--font-mono);
+  color: var(--foreground);
+}
+
+.side {
+  position: sticky;
+  top: calc(var(--header-height, 4.25rem) + 4.5rem);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.jump {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.75rem;
+  border-radius: 0.4rem;
+  background-color: var(--card);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.jumpRow {
+  display: flex;
+  gap: 0.35rem;
+
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.4rem 0.5rem;
+    border-radius: 0.3rem;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-mono);
+  }
+
+  button {
+    padding: 0.4rem 0.7rem;
+    border-radius: 0.3rem;
+    background-color: var(--muted);
+    color: var(--foreground);
+    font: inherit;
+    cursor: pointer;
+    @include quiet-transition(background-color);
+
+    &:hover {
+      background-color: var(--accent);
+      color: var(--accent-foreground);
+    }
+  }
+}
+
+.panel {
+  min-height: 11rem;
+  padding: 0.9rem;
+  border-radius: 0.4rem;
+  background-color: var(--card);
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  line-height: 1.9;
+}
+
+.panelHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+  font-family: var(--font-kufi);
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.panelLink {
+  color: var(--primary);
+  @include quiet-transition(color);
+
+  &:hover {
+    color: var(--foreground);
+  }
+}
+
+.panelText {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-quran);
+  font-size: 1.05rem;
+  line-height: 2;
+}
+
+.panelTafsir {
+  margin: 0 0 0.75rem;
+  padding-top: 0.6rem;
+  color: var(--muted-foreground);
+}
+
+.panelActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+
+  button,
+  a {
+    padding: 0.35rem 0.6rem;
+    border-radius: 999px;
+    background-color: transparent;
+    color: var(--muted-foreground);
+    font: inherit;
+    cursor: pointer;
+    @include quiet-transition(background-color, color);
+
+    &:hover {
+      color: var(--foreground);
+      background-color: var(--muted);
+    }
+  }
+}
+
+.hint {
+  margin: 0;
+  color: var(--muted-foreground);
+}
+
+.legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--muted-foreground);
+  font-family: var(--font-kufi);
+  font-size: 0.6875rem;
+}
+
+@media (max-width: 960px) {
+  .partsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sheetWrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .partRail { grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem; gap: 0.25rem; padding: 0.25rem; }
+  .partStep { padding-inline: 0.55rem; }
+  .partStep span, .partIndex { display: none; }
+  .partTrigger { grid-template-columns: minmax(0, 1fr) auto; gap: 0.35rem; }
+  .partBrowse { flex-direction: column; gap: 0; }
+  .partsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .popoverHeading { align-items: flex-start; flex-direction: column; gap: 0.15rem; }
+}
+
+
+.sheet.curlCopy,
+.curlFold,
+.curlBack {
+  position: absolute;
+  inset: 0;
+}
+
+.curlFold {
+  filter: drop-shadow(0 0.4rem 0.8rem rgb(14 7 3 / var(--fold-shadow, 0)));
+}
+
+.curlBack {
+  background:
+    linear-gradient(var(--fold-angle),
+      #92613c var(--fold-edge),
+      #d9b98c calc(var(--fold-edge) + 0.45rem),
+      #ebd7b2 calc(var(--fold-edge) + 1.3rem),
+      #dbc197 calc(var(--fold-edge) + 3.1rem),
+      #c9a77a calc(var(--fold-edge) + 7rem));
+}
+
+.viewSwitch { display: flex; justify-content: center; gap: .4rem; margin-block: 0 .75rem; }
+.viewSwitch button { padding: .55rem .8rem; color: var(--foreground); border-radius: .45rem; border: 1px solid var(--border); background: var(--card); cursor: pointer; font: inherit; font-size: .84rem; }
+.viewSwitch button[aria-pressed="true"] { color: var(--primary-foreground); background: var(--primary); border-color: var(--primary); }

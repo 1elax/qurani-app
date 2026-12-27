@@ -1,0 +1,151 @@
+@use "../../styles/mixins" as *;
+
+.page {
+  @include page-width(84rem);
+  padding-block: clamp(1rem, 3vw, 2.6rem) clamp(3rem, 6vw, 5rem);
+}
+
+.head {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 0.55rem;
+  min-height: clamp(16rem, 26vw, 23rem);
+  margin-bottom: clamp(0.85rem, 2.4vw, 1.8rem);
+  padding: clamp(1.1rem, 4vw, 3rem);
+  border-radius: 0.85rem;
+  color: #fff2dc;
+  background:
+    linear-gradient(270deg, #160e0af8 6%, #160e0ad9 46%, #160e0a3f),
+    url("/art/home/hadith.webp") left 35% / cover no-repeat;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #ebbf83;
+  font-size: 0.87rem;
+}
+
+.title {
+  margin: 0;
+  font: 700 clamp(2.5rem, 5.4vw, 5rem)/1.2 var(--font-arabic);
+}
+
+.lead { max-width: 39rem; color: #f1d9b8; line-height: 1.9; }
+
+.layout {
+  display: grid;
+  grid-template-columns: clamp(11rem, 21vw, 17rem) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(0.7rem, 2vw, 1.55rem);
+}
+
+.index,
+.leaf {
+  border-radius: 0.75rem;
+  background: var(--card);
+}
+
+.index {
+  position: sticky;
+  top: calc(var(--header-height, 4rem) + 0.8rem);
+  scroll-margin-top: calc(var(--header-height, 4rem) + 0.8rem);
+  padding: clamp(0.65rem, 1.4vw, 1.1rem);
+}
+
+.index h2 {
+  margin: 0 0 0.75rem;
+  font: 700 clamp(1.1rem, 2vw, 1.45rem)/1.35 var(--font-arabic);
+}
+
+.jump {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.28rem;
+}
+
+.jumpNo {
+  display: grid;
+  place-items: center;
+  min-height: 2.35rem;
+  border-radius: 0.4rem;
+  background: var(--secondary);
+  color: var(--foreground);
+  font: 0.8rem var(--font-kufi);
+  @include quiet-transition(background-color, color);
+}
+
+.jumpNo:hover { background: var(--primary); color: var(--primary-foreground); }
+.jumpNo:focus-visible, .footLink:focus-visible { @include focus-ring; }
+
+.list {
+  display: grid;
+  min-width: 0;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item { scroll-margin-top: calc(var(--header-height, 4rem) + 0.8rem); }
+.leaf { padding: clamp(1rem, 3vw, 2.5rem); }
+.item:target .leaf { background: color-mix(in srgb, var(--primary) 8%, var(--card)); }
+
+.leafHead {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.85rem;
+}
+
+.leafNo {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.65rem;
+  aspect-ratio: 1;
+  border-radius: 0.48rem;
+  background: var(--secondary);
+  color: var(--primary);
+  font: 0.85rem var(--font-kufi);
+}
+
+.leafTitle {
+  margin: 0;
+  font: 700 clamp(1.5rem, 3vw, 2.45rem)/1.4 var(--font-arabic);
+}
+
+.text {
+  margin: 0;
+  font: clamp(1.3rem, 2.35vw, 1.85rem)/2.05 var(--font-quran);
+}
+
+.chain {
+  margin: 1rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.45rem;
+  background: var(--background);
+  color: var(--muted-foreground);
+  font: 0.86rem/1.85 var(--font-ui);
+}
+
+.leafFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+  color: var(--muted-foreground);
+  font: 0.78rem/1.7 var(--font-ui);
+}
+
+.footLink { color: var(--primary); }
+.footLink:hover { text-decoration: underline; }
+
+@media (max-width: 740px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .index { position: static; }
+  .jump { grid-template-columns: repeat(auto-fit, minmax(2.2rem, 1fr)); }
+}

@@ -1,0 +1,218 @@
+@use "../../styles/mixins" as *;
+
+/* A parchment index: a titled sheet, a search, then the surahs in columns
+   with the number of each held in a najma. */
+.page {
+  @include page-width(80rem);
+  padding-block: clamp(1rem, 3vw, 2rem) clamp(2rem, 5vw, 4rem);
+}
+
+.banner,
+.listCard {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background-color: var(--card);
+
+  /* the second stroke, inside the first, the same way the najma is drawn */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0.45rem;
+    z-index: 0;
+    border-radius: 0.25rem;
+    pointer-events: none;
+  }
+}
+
+.banner {
+  padding: clamp(1.5rem, 3.5vw, 2.5rem) clamp(1rem, 3.5vw, 2.5rem);
+}
+
+.listCard {
+  margin-top: 0.75rem;
+  padding: 0.5rem clamp(0.75rem, 2.5vw, 1.5rem) 0.75rem;
+}
+
+.mandala {
+  position: absolute;
+  width: 9rem;
+  height: 9rem;
+  opacity: 0.4;
+  pointer-events: none;
+  background-image: url("/art/mandala.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.mandalaStart {
+  inset-inline-start: -3rem;
+  bottom: -3.5rem;
+}
+
+.mandalaEnd {
+  inset-inline-end: -3rem;
+  top: -3.5rem;
+}
+
+.bannerTitle {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 1.25rem;
+  font-family: var(--font-kufi);
+  font-size: clamp(1.15rem, 2.6vw, 1.7rem);
+  font-weight: 700;
+  text-align: center;
+}
+
+.search {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(38rem, 100%);
+  height: 2.6rem;
+  margin-inline: auto;
+  margin-bottom: 0;
+}
+
+.searchButton {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  flex: none;
+  border: 0;
+  border-radius: 0 0.25rem 0.25rem 0;
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  border-radius: 0.25rem 0 0 0.25rem;
+  padding-inline: 0.75rem;
+  background-color: var(--input);
+  color: var(--foreground);
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+
+  &::placeholder {
+    color: var(--muted-foreground);
+  }
+
+  &:focus {
+    outline: none;
+    background-color: color-mix(in srgb, var(--primary) 8%, var(--input));
+  }
+}
+
+.grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 0.5rem;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.95rem 1.1rem;
+  color: var(--foreground);
+  @include quiet-transition(background-color);
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--muted) 75%, transparent);
+
+    .star {
+      --star-fill: var(--accent);
+    }
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.texts {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.name {
+  font-family: var(--font-arabic);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.calligraphy {
+  overflow: hidden;
+  color: var(--muted-foreground);
+  font-family: var(--font-quran);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  direction: rtl;
+}
+
+.meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--muted-foreground);
+  font-family: var(--font-kufi);
+  font-size: 0.6875rem;
+
+  svg {
+    color: var(--primary);
+  }
+}
+
+.star {
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 0.8rem;
+  @include quiet-transition(color, background-color);
+}
+
+.empty {
+  margin: 1.5rem 0 0;
+  color: var(--muted-foreground);
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mandala {
+    width: 8rem;
+    height: 8rem;
+  }
+}

@@ -1,0 +1,143 @@
+@use "../../styles/mixins" as *;
+
+.ways {
+  width: 100%;
+  padding-inline: clamp(0.65rem, 1.6vw, 2rem);
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.way {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  aspect-ratio: 4 / 5;
+  padding: clamp(0.8rem, 2.5vw, 1.75rem);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background-color: #17100c;
+  color: #fff6e7;
+
+  &::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(0deg, #100a07 1%, #100a07e8 19%, #100a0766 48%, transparent 74%);
+    content: "";
+  }
+
+  &:hover .wayTitle {
+    color: #f4ce94;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+  }
+}
+
+.wayImage {
+  z-index: -2;
+  object-fit: cover;
+}
+
+.wayCopy {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.wayTitle {
+  font-family: var(--font-kufi);
+  font-size: clamp(1rem, 2.15vw, 1.5rem);
+  @include quiet-transition(color);
+}
+
+.wayNote {
+  color: #e6d2b8;
+  font-size: 0.8125rem;
+  line-height: 1.8;
+}
+
+@media (min-width: 960px) and (hover: hover) and (pointer: fine) {
+  .inner {
+    display: flex;
+    gap: clamp(0.4rem, 0.85vw, 0.8rem);
+    height: clamp(24rem, calc(100svh - 7rem), 58rem);
+  }
+
+  .way {
+    flex: 1 1 0;
+    min-width: 0;
+    aspect-ratio: auto;
+    padding: clamp(0.5rem, 1.25vw, 1rem);
+    border-radius: 0.3rem var(--radius) var(--radius) 0.3rem;
+    transition: flex-grow 400ms cubic-bezier(0.25, 1, 0.5, 1);
+
+    &::after {
+      background:
+        linear-gradient(90deg, #100a0770, transparent 11%),
+        linear-gradient(0deg, #100a07 1%, #100a07e8 15%, #100a0740 52%, transparent 77%);
+    }
+  }
+
+  .wayCopy {
+    position: relative;
+    transition: padding-bottom 400ms cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .wayTitle {
+    font-size: clamp(0.85rem, 1.35vw, 1.2rem);
+    line-height: 1.6;
+    text-wrap: balance;
+  }
+
+  .wayNote {
+    position: absolute;
+    inset: auto 0 0;
+    opacity: 0;
+    transition: opacity 160ms ease;
+  }
+
+  .inner:not(:has(.way:hover, .way:focus-visible)) .way:first-child,
+  .inner .way:focus-visible,
+  .inner:not(:has(.way:focus-visible)) .way:hover {
+    flex-grow: 2.55;
+
+    .wayCopy {
+      padding-bottom: 4.25rem;
+    }
+
+    .wayNote {
+      opacity: 1;
+      transition-delay: 140ms;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .way, .wayCopy, .wayNote {
+    transition: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .way {
+    min-height: 15rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

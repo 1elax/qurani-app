@@ -1,0 +1,82 @@
+{
+  "overview": {
+    "svg": "overview.svg",
+    "png": "overview.png"
+  },
+  "help": {
+    "svg": "help.svg",
+    "png": "help.png"
+  },
+  "quran": {
+    "svg": "quran.svg",
+    "png": "quran.png"
+  },
+  "surah": {
+    "svg": "surah.svg",
+    "png": "surah.png"
+  },
+  "tafsir": {
+    "svg": "tafsir.svg",
+    "png": "tafsir.png"
+  },
+  "audio": {
+    "svg": "audio.svg",
+    "png": "audio.png"
+  },
+  "reciter": {
+    "svg": "reciter.svg",
+    "png": "reciter.png"
+  },
+  "prayer": {
+    "svg": "prayer.svg",
+    "png": "prayer.png"
+  },
+  "time": {
+    "svg": "time.svg",
+    "png": "time.png"
+  },
+  "morning": {
+    "svg": "morning.svg",
+    "png": "morning.png"
+  },
+  "evening": {
+    "svg": "evening.svg",
+    "png": "evening.png"
+  },
+  "sleep": {
+    "svg": "sleep.svg",
+    "png": "sleep.png"
+  },
+  "hadith": {
+    "svg": "hadith.svg",
+    "png": "hadith.png"
+  },
+  "bookmark": {
+    "svg": "bookmark.svg",
+    "png": "bookmark.png"
+  },
+  "daily_verse": {
+    "svg": "daily_verse.svg",
+    "png": "daily_verse.png"
+  },
+  "settings": {
+    "svg": "settings.svg",
+    "png": "settings.png"
+  },
+  "server": {
+    "svg": "server.svg",
+    "png": "server.png"
+  },
+  "subscription": {
+    "svg": "subscription.svg",
+    "png": "subscription.png"
+  },
+  "success": {
+    "svg": "success.svg",
+    "png": "success.png"
+  },
+  "error": {
+    "svg": "error.svg",
+    "png": "error.png"
+  }
+}

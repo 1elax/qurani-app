@@ -1,0 +1,190 @@
+/* The shared furniture: a button, a card, a field, a chip. Written once, a
+   page may take any of it and leave the rest. Nothing here is drawn with a
+   line: an edge is only a change of surface. */
+@use "mixins" as *;
+
+.ui-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding-inline: 1.25rem;
+  border-radius: var(--radius);
+  background-color: var(--secondary);
+  color: var(--secondary-foreground);
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  @include quiet-transition(background-color, color);
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--secondary) 86%, var(--foreground));
+  }
+
+  &:active {
+    background-color: color-mix(in srgb, var(--secondary) 92%, var(--foreground));
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &[disabled] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  > svg {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+.ui-button--primary {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--primary) 88%, var(--accent));
+  }
+}
+
+.ui-button--ghost {
+  background-color: transparent;
+  color: var(--foreground);
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--foreground) 7%, transparent);
+  }
+}
+
+.ui-icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  @include quiet-transition(background-color, color);
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--foreground) 7%, transparent);
+    color: var(--foreground);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+/* A card is a pane of the same paper, told apart by its fill alone. */
+.ui-card {
+  border-radius: calc(var(--radius) * 2.4);
+  background-color: var(--card);
+  color: var(--card-foreground);
+  @include quiet-transition(background-color, color);
+}
+
+.ui-field {
+  width: 100%;
+  min-height: 2.75rem;
+  padding-inline: 0.875rem;
+  border-radius: var(--radius);
+  background-color: color-mix(in srgb, var(--foreground) 5%, var(--input));
+  color: var(--foreground);
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  @include quiet-transition(background-color, color);
+
+  &::placeholder {
+    color: var(--muted-foreground);
+  }
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--foreground) 7%, var(--input));
+  }
+
+  &:focus {
+    outline: none;
+    background-color: color-mix(in srgb, var(--primary) 12%, var(--input));
+  }
+}
+
+.ui-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  background-color: var(--muted);
+  color: var(--muted-foreground);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.ui-eyebrow {
+  display: block;
+  color: var(--muted-foreground);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* The najma: an eight-pointed star in the site's own colour, drawn with
+   two strokes — an outer ring and an inner face — around the number. */
+.ui-star {
+  --star-fill: var(--primary);
+  --star-gap: var(--card);
+  --star-ink: var(--primary-foreground);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  background-color: var(--star-fill);
+  clip-path: polygon(
+    50% 0%, 64.5% 14.9%, 85.4% 14.6%, 85.1% 35.5%,
+    100% 50%, 85.1% 64.5%, 85.4% 85.4%, 64.5% 85.1%,
+    50% 100%, 35.5% 85.1%, 14.6% 85.4%, 14.9% 64.5%,
+    0% 50%, 14.9% 35.5%, 14.6% 14.6%, 35.5% 14.9%
+  );
+  color: var(--star-ink);
+  font-family: var(--font-kufi);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  user-select: none;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    clip-path: polygon(
+      50% 0%, 64.5% 14.9%, 85.4% 14.6%, 85.1% 35.5%,
+      100% 50%, 85.1% 64.5%, 85.4% 85.4%, 64.5% 85.1%,
+      50% 100%, 35.5% 85.1%, 14.6% 85.4%, 14.9% 64.5%,
+      0% 50%, 14.9% 35.5%, 14.6% 14.6%, 35.5% 14.9%
+    );
+  }
+
+  &::before {
+    inset: 2px;
+    background-color: var(--star-gap);
+  }
+
+  &::after {
+    inset: 4px;
+    background-color: var(--star-fill);
+  }
+}
+
+.ui-star__n {
+  position: relative;
+  z-index: 2;
+}

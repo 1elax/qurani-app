@@ -1,0 +1,267 @@
+@use "../../../styles/mixins" as *;
+
+/* A surah read straight down: no page turns, no columns, one wide measure
+   with the commentary folded away under each ayah. The toolbar stays put
+   so the reciter follows the reader down the surah. */
+
+.reader {
+  @include page-width(58rem);
+}
+
+.toolbar {
+  position: sticky;
+  top: var(--header-height, 4.25rem);
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.5rem;
+  background-color: var(--background);
+}
+
+/* the reciter, chosen from a small list laid over the page */
+.reciter {
+  position: relative;
+}
+
+.reciterButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 999px;
+  background-color: var(--card);
+  color: var(--foreground);
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  cursor: pointer;
+  @include quiet-transition(background-color);
+
+  &:hover {
+    background-color: var(--muted);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.reciterName {
+  font-weight: 600;
+}
+
+.reciterRewaya {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.caret {
+  opacity: 0.55;
+}
+
+.reciterList {
+  position: absolute;
+  inset-inline-start: 0;
+  top: calc(100% + 0.4rem);
+  z-index: 30;
+  display: grid;
+  gap: 0.1rem;
+  width: max-content;
+  min-width: 100%;
+  max-height: 18rem;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0.35rem;
+  border-radius: 0.75rem;
+  list-style: none;
+  background-color: var(--card);
+}
+
+.reciterOption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.45rem;
+  background-color: transparent;
+  color: var(--foreground);
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  text-align: start;
+  cursor: pointer;
+  @include quiet-transition(background-color, color);
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--primary) 10%, transparent);
+  }
+
+  &[data-current="true"] {
+    color: var(--primary);
+    background-color: color-mix(in srgb, var(--primary) 12%, transparent);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.listen {
+  margin-inline-start: auto;
+}
+
+.ghost {
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--muted-foreground);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  cursor: pointer;
+  @include quiet-transition(background-color, color);
+
+  &:hover {
+    color: var(--foreground);
+    background-color: var(--muted);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.sheet {
+  padding: clamp(1.25rem, 3.5vw, 2.75rem);
+  border-radius: 0.4rem;
+  background-color: var(--card);
+}
+
+.head {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  text-align: center;
+}
+
+.meta {
+  margin: 0 0 0.35rem;
+  color: var(--muted-foreground);
+  font-family: var(--font-kufi);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-arabic);
+  font-size: clamp(1.75rem, 4vw, 2.6rem);
+  font-weight: 700;
+}
+
+.bismillah {
+  margin: 0.5rem 0 0;
+  color: var(--primary);
+  font-family: var(--font-quran);
+  font-size: 1.15rem;
+}
+
+.body {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.ayah {
+  scroll-margin-top: 8rem;
+
+  &:target .text {
+    background-color: color-mix(in srgb, var(--primary) 12%, transparent);
+  }
+}
+
+.text {
+  margin: 0;
+  padding: 0.35rem 0.4rem;
+  border-radius: 0.3rem;
+  font-family: var(--font-quran);
+  font-size: clamp(1.3rem, 2.7vw, 1.8rem);
+  line-height: 2.2;
+  @include quiet-transition(background-color);
+}
+
+.number {
+  width: 1.95em;
+  height: 1.95em;
+  margin-inline-start: 0.35em;
+  font-size: 0.48em;
+  vertical-align: middle;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+
+  button,
+  a {
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+    background-color: transparent;
+    color: var(--muted-foreground);
+    font-family: var(--font-ui);
+    font-size: 0.6875rem;
+    cursor: pointer;
+    @include quiet-transition(background-color, color);
+
+    &:hover {
+      color: var(--foreground);
+      background-color: var(--muted);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  button[aria-pressed="true"] {
+    color: var(--primary);
+  }
+}
+
+.tafsir {
+  margin: 0.5rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0 0.3rem 0.3rem 0;
+  background-color: color-mix(in srgb, var(--muted) 70%, transparent);
+  color: var(--muted-foreground);
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  line-height: 2;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+  padding-top: 1rem;
+  font-family: var(--font-kufi);
+  font-size: 0.75rem;
+
+  a {
+    color: var(--muted-foreground);
+    @include quiet-transition(color);
+
+    &:hover {
+      color: var(--primary);
+    }
+  }
+}
+
+.index {
+  color: var(--foreground) !important;
+}

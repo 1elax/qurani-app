@@ -1,0 +1,25 @@
+@use "../../../styles/mixins" as *;
+
+.page {
+  padding-block: clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2rem);
+}
+
+.crumb {
+  @include page-width(58rem);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-kufi);
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+
+  a {
+    color: var(--muted-foreground);
+    @include quiet-transition(color);
+
+    &:hover {
+      color: var(--primary);
+    }
+  }
+}

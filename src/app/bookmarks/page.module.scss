@@ -1,0 +1,228 @@
+@use "../../styles/mixins" as *;
+
+/* وضع اليوم is a desk of four small plates: the place kept in the mushaf,
+   the last verse, the shelf of marks, and the day's verse. Each plate has
+   a label, a figure and one quiet way out of it. */
+
+.page {
+  @include page-width(84rem);
+  padding-block: clamp(1.5rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem);
+}
+
+.head {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: clamp(1.25rem, 3vw, 2.4rem);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--primary);
+  font-family: var(--font-kufi);
+  font-size: 0.6875rem;
+
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-arabic);
+  font-size: clamp(2.6rem, 5vw, 4.4rem);
+  font-weight: 700;
+}
+
+.lead {
+  max-width: 44rem;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  line-height: 1.9;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(0.6rem, 1.25vw, 1rem);
+}
+
+.card {
+  display: grid;
+  align-content: start;
+  gap: 0.7rem;
+  min-height: 10rem;
+  padding: clamp(0.9rem, 2vw, 1.5rem);
+  border-radius: 0.85rem;
+  background-color: var(--card);
+}
+
+.card[data-kind="resume"] {
+  --foreground: #fff2dc;
+  --muted-foreground: #e4c8a5;
+  --primary: #e9b77b;
+  grid-row: span 2;
+  align-content: end;
+  min-height: 21rem;
+  padding: clamp(1.15rem, 3vw, 2.25rem);
+  background:
+    linear-gradient(90deg, #140c0866, #140c08e8),
+    linear-gradient(0deg, #140c08, transparent 72%),
+    url("/art/home/mushaf.webp") 27% 46% / cover;
+  color: var(--foreground);
+}
+
+.card[data-kind="last"] { grid-column: span 2; }
+.card[data-kind="resume"] .meter { background: #eed6b630; max-width: 18rem; }
+.card[data-kind="resume"] .cardLink { background: var(--primary); color: #25160c; }
+.card[data-kind="resume"] .cardLink:hover { background: #f6cea0; }
+
+.cardLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-family: var(--font-kufi);
+  font-size: 0.85rem;
+  color: var(--foreground);
+}
+
+.cardLabel svg { color: var(--primary); }
+
+.big {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.small {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.meter {
+  overflow: hidden;
+  height: 5px;
+  border-radius: 999px;
+  background-color: var(--muted);
+
+  span {
+    display: block;
+    height: 100%;
+    background-color: var(--primary);
+  }
+}
+
+.verse {
+  margin: 0;
+  font-family: var(--font-quran);
+  font-size: 1.05rem;
+  line-height: 2;
+}
+
+.cardMeta {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+}
+
+.cardLink {
+  align-self: end;
+  justify-self: start;
+  margin-top: auto;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  color: var(--foreground);
+  background: var(--secondary);
+  font-family: var(--font-kufi);
+  font-size: 0.75rem;
+  @include quiet-transition(background-color, color);
+
+  &:hover {
+    color: var(--foreground);
+    background-color: var(--muted);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.empty {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  line-height: 1.85;
+}
+
+.recents {
+  margin-top: clamp(1rem, 3vw, 2.25rem);
+  padding: clamp(0.85rem, 2.4vw, 1.8rem);
+  border-radius: 0.85rem;
+  background: var(--card);
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.75rem;
+  font-family: var(--font-kufi);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+/* a dot where a rule used to be */
+.rule {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background-color: var(--primary);
+}
+
+.list {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entryLink {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.65rem 0.4rem;
+  color: var(--foreground);
+  @include quiet-transition(background-color);
+
+  &:hover {
+    background-color: var(--muted);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.entryMeta {
+  color: var(--muted-foreground);
+  font-family: var(--font-kufi);
+  font-size: 0.6875rem;
+}
+
+.entryText {
+  font-family: var(--font-quran);
+  font-size: 1rem;
+  line-height: 1.95;
+}
+
+@media (max-width: 800px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card[data-kind="resume"] { grid-row: auto; grid-column: span 2; min-height: 15rem; }
+}
+@media (max-width: 440px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .card[data-kind] { grid-column: auto; }
+}

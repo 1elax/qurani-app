@@ -1,0 +1,269 @@
+@use "palette" as *;
+@use "vars" as *;
+@use "fonts";
+@use "ui";
+
+/* The palette is put on the root here, once, and nowhere else: every page
+   reads it, no page repeats it. */
+html {
+  @extend %palette;
+
+  &.dark {
+    @extend %dark-palette;
+  }
+}
+
+/* The theme, as names for the variables above, for anything that reads
+   them rather than the Sass ones. Not Tailwind: the site is styled in
+   SCSS alone. */
+/* the same names as custom properties, in a class of their own */
+.theme-tokens {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-radius: var(--radius);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-name-sans: var(--font-sans);
+  --color-font-serif: var(--font-serif);
+  --color-font-mono: var(--font-mono);
+  --color-letter-spacing: var(--letter-spacing);
+  --color-spacing: var(--spacing);
+}
+
+/* A page of parchment in daylight and a page of ink at night, with the
+   grain of paper over both. */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  --site-drawer-width: clamp(11.5rem, 24vw, 19rem);
+  --remembrance-height: 2.15rem;
+  --header-height: calc(3.5rem + var(--remembrance-height));
+  color-scheme: light;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  /* the deck is fixed to the foot of the window; the page keeps its last
+     lines above it, and the room it takes is given back when it closes */
+  padding-bottom: var(--player-height, 0px);
+  transition: padding-bottom 420ms var(--ease);
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  line-height: 1.65;
+  letter-spacing: var(--letter-spacing);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The grain: a still of noise, laid flat over everything and never moving. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.45;
+  background-image: url("/art/grain.svg");
+  background-size: 180px 180px;
+  mix-blend-mode: multiply;
+}
+
+.dark body::after {
+  opacity: 0.3;
+  mix-blend-mode: screen;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* The browser draws a bevel on every control it owns; the site draws none.
+   This is the one rule that keeps it so, whatever a page forgets. */
+button,
+input,
+select,
+textarea,
+fieldset,
+legend {
+  border: 0;
+  outline: none;
+}
+
+input,
+select,
+textarea {
+  appearance: none;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--foreground) 18%, transparent);
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--foreground) 28%, transparent);
+  }
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* The Quran's hand, at the sizes it is read at. */
+.quran-text {
+  font-family: var(--font-quran);
+  font-weight: 400;
+  line-height: 2.15;
+  direction: rtl;
+  text-align: justify;
+  text-align-last: center;
+}
+
+.arabic {
+  font-family: var(--font-arabic);
+  direction: rtl;
+}
+
+.numeral {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* A shared entrance for anything the page reveals as it is scrolled to.
+   The house rule: nothing the reader is not looking for may move. */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition: opacity 700ms var(--ease), transform 700ms var(--ease);
+
+  &.is-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transform: none;
+  }
+}
+
+[data-site-page]:has(:is([data-listening-room], [data-sleep-room])) > :is([data-site-header], [data-site-footer]) {
+  display: none;
+}
+
+
+[data-site-page] {
+  transition: margin-inline-start 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html:has([data-site-menu][open]) {
+  overflow: hidden;
+}
+
+[data-site-page]:has([data-site-menu][open]) {
+  margin-inline-start: calc(var(--site-drawer-width) - 0.7rem);
+}
+
+@media (max-width: 620px) {
+  [data-site-page]:has([data-site-menu][open]) {
+    margin-inline-start: min(32vw, 8rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-site-page] { transition: none; }
+}
+
+body:has([data-sleep-room]) { padding-bottom: 0; }
+body:has([data-sleep-room]) > [data-player-bar] { display: none; }
+
+:root[data-theme-transition]::view-transition {
+  pointer-events: none;
+}
+
+:root[data-theme-transition]::view-transition-group(root) {
+  animation-duration: 320ms;
+  animation-timing-function: ease-in-out;
+}
+

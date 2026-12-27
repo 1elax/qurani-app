@@ -1,0 +1,126 @@
+@use "../../styles/mixins" as *;
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #110a07;
+  color: #fff7eb;
+  color-scheme: dark;
+  --primary: #d8ae75;
+  --primary-foreground: #22140c;
+  --accent: #f4d5aa;
+  --foreground: #fff7eb;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(270deg, rgba(17, 10, 7, 0.17) 24%, transparent 64%),
+    url("/art/makkah-banner.webp") 18% 58% / cover no-repeat;
+}
+
+.inner {
+  @include page-width(80rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  min-height: clamp(34rem, 38.5vw, 50rem);
+  padding-block: clamp(3rem, 7vw, 7rem);
+}
+
+.words {
+  display: grid;
+  gap: 1.1rem;
+  justify-items: start;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  color: #e0cfb8;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+}
+
+.rule {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background-color: #d8ae75;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-arabic);
+  font-size: clamp(2.6rem, 6.4vw, 5.3rem);
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.verse {
+  margin: 0;
+  padding-block: 0.35rem 0.15rem;
+  color: #d8ae75;
+  font-family: var(--font-quran);
+  font-size: clamp(1.25rem, 2.4vw, 1.85rem);
+  line-height: 1.9;
+}
+
+.note {
+  max-width: 34rem;
+  margin: 0;
+  color: #e0cfb8;
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  line-height: 1.95;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.5rem;
+}
+
+.action {
+  min-height: 2.9rem;
+  padding-inline: 1.6rem;
+}
+
+.actions .action:focus-visible {
+  outline: 2px solid #f4d5aa;
+  outline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .scene {
+    position: relative;
+    aspect-ratio: 1.65;
+    background:
+      linear-gradient(0deg, #110a07, transparent 29%),
+      url("/art/makkah-banner.webp") 9% 60% / cover no-repeat;
+  }
+
+  .inner {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    margin-top: -1.25rem;
+    padding-block: 0 3rem;
+    text-align: center;
+  }
+
+  .words {
+    gap: 0.75rem;
+    justify-items: center;
+  }
+
+  .actions {
+    justify-content: center;
+  }
+}

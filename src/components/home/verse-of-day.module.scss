@@ -1,0 +1,74 @@
+@use "../../styles/mixins" as *;
+
+.verse {
+  padding-inline: clamp(0.65rem, 1.6vw, 2rem);
+}
+
+.inner {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(0.85rem, 2vw, 1.65rem);
+  min-height: clamp(27rem, calc(100svh - 7rem), 58rem);
+  padding: clamp(2rem, 7vw, 5rem) clamp(1rem, 5vw, 4rem);
+  text-align: center;
+}
+
+.eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.6rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+
+}
+
+.meta {
+  font-family: var(--font-kufi);
+}
+
+.text {
+  margin: 0;
+  font-family: var(--font-quran);
+  max-width: 64rem;
+  font-size: clamp(1.8rem, 4.8vw, 4.15rem);
+  line-height: 1.95;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.action {
+  padding: 0.65rem 1rem;
+  background-color: transparent;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  cursor: pointer;
+  @include quiet-transition(color);
+
+  &:hover {
+    color: var(--foreground);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.tafsir {
+  max-width: 44rem;
+  margin-inline: auto;
+  padding-top: 1rem;
+  font-family: var(--font-arabic);
+  font-size: 1.05rem;
+  line-height: 2;
+  color: var(--muted-foreground);
+}

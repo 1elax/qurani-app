@@ -1,0 +1,181 @@
+@use "../../styles/mixins" as *;
+
+.page {
+  @include page-width(84rem);
+  padding-block: clamp(1.5rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin-bottom: clamp(1rem, 2.8vw, 2.25rem);
+}
+
+.head h1 {
+  margin: 0;
+  font: 700 clamp(2.6rem, 5vw, 4.4rem)/1.2 var(--font-arabic);
+}
+
+.head p { color: var(--muted-foreground); font-size: 0.85rem; }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  gap: clamp(0.65rem, 1.8vw, 1.25rem);
+}
+
+.layout:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+
+.plate {
+  --foreground: #fff2df;
+  --muted-foreground: #ebcda7;
+  --primary: #e5b982;
+  --primary-foreground: #21140b;
+
+  display: grid;
+  align-content: center;
+  min-height: clamp(20rem, 32vw, 29rem);
+  padding: clamp(1rem, 4vw, 2.8rem);
+  border-radius: 0.85rem;
+  color: var(--foreground);
+  background:
+    radial-gradient(ellipse at center, #160e0ab8 22%, #160e0a66 76%),
+    url("/brand/biyusr-daily.webp") center / cover no-repeat;
+  text-align: center;
+}
+
+.verse {
+  margin: 0;
+  padding-inline: clamp(0rem, 3vw, 2rem);
+  font-family: var(--font-quran);
+  font-size: clamp(1.5rem, 2.7vw, 2.55rem);
+  line-height: 2.2;
+
+  p {
+    margin: 0;
+  }
+}
+
+.cite {
+  display: block;
+  margin-top: 1rem;
+  color: var(--muted-foreground);
+  font-family: var(--font-kufi);
+  font-size: 0.75rem;
+  font-style: normal;
+  letter-spacing: 0.06em;
+}
+
+.tafsirBlock {
+  align-self: stretch;
+  display: grid;
+  align-content: center;
+  gap: 0.65rem;
+  padding: clamp(1rem, 2.8vw, 2.4rem);
+  border-radius: 0.85rem;
+  background: var(--card);
+}
+
+.tafsirLabel {
+  margin: 0;
+  color: var(--primary);
+  font: 700 clamp(1.3rem, 2vw, 1.8rem) var(--font-arabic);
+}
+
+.tafsir {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  line-height: 2;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.around {
+  margin-top: clamp(2rem, 5vw, 3rem);
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.75rem;
+  font-family: var(--font-kufi);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+/* a dot where a rule used to be */
+.rule {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background-color: var(--primary);
+}
+
+.neighbours {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.neighbour {
+  display: grid;
+  gap: 0.45rem;
+  padding: clamp(0.8rem, 2vw, 1.4rem);
+  border-radius: 0.75rem;
+  background-color: color-mix(in srgb, var(--card) 70%, transparent);
+}
+
+.neighbourMeta {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--muted-foreground);
+  font-family: var(--font-kufi);
+  font-size: 0.6875rem;
+}
+
+.neighbourText {
+  margin: 0;
+  color: var(--foreground);
+  font-family: var(--font-quran);
+  font-size: 1.05rem;
+  line-height: 2;
+}
+
+.neighbourLink {
+  justify-self: start;
+  align-self: end;
+  color: var(--primary);
+  font-size: 0.8rem;
+
+  &:hover { text-decoration: underline; }
+  &:focus-visible { @include focus-ring; }
+}
+
+@media (max-width: 800px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 520px) {
+  .neighbours { grid-template-columns: minmax(0, 1fr); }
+}
+
+.dailyArtwork { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: start; gap: clamp(1rem,3vw,2rem); margin-block-start: 1.4rem; padding: clamp(1rem,3vw,2rem); border-radius: .85rem; background: var(--card); }
+.dailyArtwork p { color: var(--muted-foreground); }
+.dailyArtwork a { color: var(--primary); }
+.dailyArtwork figure { max-width: 29rem; justify-self: center; }
+@media (max-width: 720px) { .dailyArtwork { grid-template-columns: minmax(0,1fr); } }

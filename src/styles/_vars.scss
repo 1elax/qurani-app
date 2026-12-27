@@ -1,0 +1,4 @@
+/* The palette, reached without its CSS. Sass emits the styles of every
+   module it @uses, so anything that wants one variable reads it from
+   here; @forward re-exports the file, and the file emits nothing. */
+@forward "palette";
